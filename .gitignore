@@ -1,0 +1,8 @@
+.venv/
+.work/
+__pycache__/
+data/
+*.zip
+*.tmp
+.work-comparison-*/
+*.bundle
