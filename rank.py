@@ -106,11 +106,11 @@ def fit(names, data, threads, listwise=False):
     if listwise:
         scale = 1.0 / IDEAL[m['total'][index].clip(1, 10)]
         params.update(objective=grouped_loss(lengths[order], m['weight'][index], label, scale),
-                      seed=17, learning_rate=0.055, lambda_l2=5, num_leaves=31)
+                      seed=17, learning_rate=0.04, lambda_l2=5, num_leaves=127)
         weights = None
     dataset = lgb.Dataset(data[index, len(META):], label=label,
                           feature_name=names, weight=weights)
-    return lgb.train(params, dataset, num_boost_round=170 if listwise else 130)
+    return lgb.train(params, dataset, num_boost_round=250 if listwise else 130)
 
 
 def predict(model, data, threads):
